@@ -1,0 +1,34 @@
+//recebe o modumo express
+var express = require("express");
+//a varivel app recebe a função express que vem do modulo express
+const app = express();
+//app armazena todo o framework expresss
+//rota principal
+app.get("/", function (req, res) {
+  //retorna um diretorio raiz da aplicação
+  res.sendFile(__dirname + "/html/index.html");
+});
+//outras rotas
+app.get("/sobre", function (req, res) {
+    //mostrando paginas html usando node js 
+  res.sendFile(__dirname + "/html/sobre.html");
+});
+app.get("/blog", function (req, res) {
+  res.send("minha pagina blog");
+});
+//barra : significa criar um parametro
+app.get("/ola/:nome/", function (req, res) {
+  //exibe mensagem
+  res.send("<h2>ola" + " " + req.params.nome + "</h2>");
+  //req obtem dados da requisição
+  //send so´pode ser usado uma vez dentro de um rota
+});
+
+app.listen(8081, function () {
+  //funciona com callback,quando o servidor for execultado vai mostrar a imagem
+  console.log("servido rodando");
+});
+
+//abre o servidos/deixa rodando. sempre tem que ser a ultima
+
+//orm abastrai todas as camadas de querys sql e não precisa escreve o sql em si
